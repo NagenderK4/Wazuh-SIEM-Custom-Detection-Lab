@@ -105,22 +105,26 @@ Remove-Item C:\test.txt -Force
 
 ## Detection Proof & Telemetry Screenshots
 
+
 ### 1. Active Wazuh Agent Status (`DC-01` Connected — `v4.14.11`)
 ![Wazuh Agent Summary](screenshots/Wazuh_01.png)
 
-### 2. Threat Hunting Console Overview (Rules `100002` & `100003`)
-![Threat Hunting Events View](screenshots/Wazuh_02.png)
+### 2. Threat Hunting Console Overview — FIM & Initial Detections (`Rule 100002` & `100003`)
+![Threat Hunting Events View - FIM and Initial Alerts](screenshots/Wazuh_02.png)
 
-### 3. Expanded Rule `100002` Alert Details (Real-Time FIM & Diff Telemetry)
+### 3. Threat Hunting Console Overview — Hardened PowerShell Detection (`Rule 100003` — 3 True Positives)
+![Threat Hunting Events View - Hardened Rule 100003](screenshots/Wazuh_02-A.png)
+
+### 4. Expanded Rule `100002` Alert Details (Real-Time FIM & Diff Telemetry)
 ![Rule 100002 FIM Detail](screenshots/Wazuh_03_FIM_detail.png)
 
-### 4. Expanded Rule `100003` Alert Details (Sysmon Event ID 1 Telemetry)
+### 5. Expanded Rule `100003` Alert Details (Sysmon Event ID 1 Telemetry)
 ![Rule 100003 Sysmon Detail](screenshots/Wazuh_04_Sysmon_detail.png)
 
-### 5. Custom Detection Rules Configuration (`local_rules.xml`)
+### 6. Custom Detection Rules Configuration (`local_rules.xml`)
 ![Custom Detection Rules XML](screenshots/Wazuh_05_xmlfile.png)
 
-### 6. Endpoint Real-Time FIM Configuration (`ossec.conf`)
+### 7. Endpoint Real-Time FIM Configuration (`ossec.conf`)
 ![Endpoint Syscheck Configuration](screenshots/Wazuh_06_syscheck.png)
 
 ---
@@ -136,7 +140,6 @@ The same encoded PowerShell technique (`T1059.001`) was also detected on the sam
 * **Not Production-Tuned:** Rules were validated against lab traffic and would require enterprise baselining, agent configuration groups, and allowlists for approved administrative scripts in a production environment.
 
 ---
-
 ## Repository Structure
 
 ```text
@@ -145,14 +148,14 @@ The same encoded PowerShell technique (`T1059.001`) was also detected on the sam
 │   └── ossec_fim_snippet.conf       # Windows agent real-time syscheck configuration
 ├── screenshots/
 │   ├── Wazuh_01.png                 # Active Wazuh v4.14.11 agent registration for DC-01 (10.0.2.3)
-│   ├── Wazuh_02.png                 # Threat Hunting dashboard showing Level 12 alerts (100002 & 100003)
+│   ├── Wazuh_02.png                 # Threat Hunting dashboard showing Rule 100002 (FIM) & initial detections
+│   ├── Wazuh_02-A.png               # Threat Hunting dashboard showing all 3 validated Rule 100003 alerts
 │   ├── Wazuh_03_FIM_detail.png      # Expanded JSON telemetry for Rule 100002 (syscheck attributes & diff)
 │   ├── Wazuh_04_Sysmon_detail.png   # Expanded JSON telemetry for Rule 100003 (Sysmon Event ID 1)
 │   ├── Wazuh_05_xmlfile.png         # Custom XML rules authored in /var/ossec/etc/rules/local_rules.xml
 │   └── Wazuh_06_syscheck.png        # Real-time FIM directory configuration in ossec.conf
 └── README.md
 ```
-
 ---
 
 ## Key Takeaways & Blue Team Mitigations
