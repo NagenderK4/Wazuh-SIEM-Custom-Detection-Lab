@@ -98,7 +98,7 @@ powershell.exe -w hidden -enc VwByAGkAdABlAC0ASABvAHMAdAAgACIAUwBpAG0AdQBsAGEAdA
 ![Wazuh Agent Summary](screenshots/Wazuh_01.png)
 
 ### 2. Threat Hunting Console Overview (Rules `100002` & `100003`)
-![Threat Hunting Events View](screenshots/Wazuh_02_2.png)
+![Threat Hunting Events View](screenshots/Wazuh_02.png)
 
 ### 3. Expanded Rule `100002` Alert Details (Real-Time FIM & Diff Telemetry)
 ![Rule 100002 FIM Detail](screenshots/Wazuh_03_FIM_detail.png)
