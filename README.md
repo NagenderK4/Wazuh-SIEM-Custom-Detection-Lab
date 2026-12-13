@@ -58,6 +58,7 @@ Custom rules were authored in `/var/ossec/etc/rules/local_rules.xml` under the `
     <mitre><id>T1059.001</id></mitre>
   </rule>
 </group>
+
 ```
 
 ### Detection Logic Summary
